@@ -1,5 +1,10 @@
 p.description {
     color: #64748b;
+    margin: 24px;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background-color: white;
 }
 body {
     background-color: #f4f6f9;
@@ -7,4 +12,19 @@ body {
 }
 #task-title, button{
     font-family: inherit;
+}
+ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;    
+    list-style: none;
+    padding-left: 0;
+}
+ul > li {
+    background-color: white;
+    padding: 12px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
