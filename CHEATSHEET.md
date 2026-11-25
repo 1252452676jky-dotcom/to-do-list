@@ -295,6 +295,30 @@ https://github.com/TheOdinProject/css-exercises/tree/main/foundations/intro-to-c
 - For unexpected output: confirm files are saved, refresh, inspect paths and filenames, then use browser tools and evidence rather than guessing.
 - Later, learn Chrome DevTools to inspect elements and applied CSS.
 
+## Preview: how the reference app on `main` is organized
+
+Reference only — not yet learned. Read it when I reach Odin's JavaScript course.
+
+- **Module:** one file that shares code with `export` and uses others' code with `import`.
+- **Layers:** `models/` (what things are) → `logic/` (rules + storage, no DOM) → `ui/` (screen).
+  Arrows point one way, so logic can be tested without a web page.
+- **Class:** a blueprint for objects with data and methods.
+
+```js
+class Task {
+  constructor(title) { this.title = title; this.done = false; }
+  toggleDone() { this.done = !this.done; }
+}
+const t = new Task('Write report');
+t.toggleDone();
+```
+
+- **JSON can't store methods:** after `JSON.parse`, objects are plain. A
+  `static fromJSON(raw)` method rebuilds real class instances.
+- **npm:** downloads tools listed in `package.json` into `node_modules/` (never committed).
+- **Vite:** a dev server (`npm run dev`) and bundler (`npm run build`).
+- **localStorage scope:** each origin (scheme + host + port) has separate storage.
+
 ## Parking lot
 
 Not yet independently learned: JavaScript state, DOM creation and events, rendering, `.find()`, `.filter()`, localStorage, JSON, and `preventDefault()`.

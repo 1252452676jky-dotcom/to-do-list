@@ -73,13 +73,16 @@ In either mode:
 - The intended learning branch is `learning`; check the actual branch and
   working tree rather than assuming.
 - Inspect the current files before giving file-specific advice.
-- `main` contains the reference prototype. Treat it as read-only unless I
+- `main` contains the AI-generated reference app (Stage 1: Vite, ES modules,
+  classes, projects, checklists, backup). Treat it as read-only unless I
   explicitly approve a change. Do not merge it into `learning` automatically.
+- Running `main` requires `npm install` and `npm run dev`. Its localStorage data
+  is separate from pages opened directly from a file.
 - Check for uncommitted work before changing files or switching branches.
 - Local and cloud copies may differ. Don't assume another device's unpushed
   changes are available.
-- At the start of a new session, read `LEARNING.md`, then inspect the relevant
-  application files and consult `CHEATSHEET.md` as needed.
+- At the start of a new session, read `LEARNING.md` and `ROADMAP.md`, then
+  inspect the relevant application files and consult `CHEATSHEET.md` as needed.
 - If notes and code disagree, report the discrepancy. Don't silently overwrite
   either or claim I completed a lesson based only on code being present.
 
@@ -89,6 +92,8 @@ In either mode:
   next action, and a short checkpoint log.
 - `CHEATSHEET.md`: concise reusable explanations, updated as we learn.
 - `AGENTS.md`: stable guidance; change only when I request or approve it.
+- `ROADMAP.md`: long-term stage plan and status for both tracks. Update the
+  status table at checkpoints. Changing a stage's scope requires my approval.
 
 I authorize the agent to draft updates to `LEARNING.md` and `CHEATSHEET.md`
 when I request a checkpoint or prepare a commit. Show me the diff and let me

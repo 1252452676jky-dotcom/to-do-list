@@ -11,6 +11,7 @@ Current approach: build useful parts of the real product while learning the rele
 
 Teaching and permission rules: see `AGENTS.md`.
 Reference notes: see `CHEATSHEET.md`.
+Long-term stage plan: see `ROADMAP.md`.
 
 ## Current milestone
 
@@ -161,10 +162,15 @@ The CSS above is based on code pasted by the learner during the session. The com
 - Why clear and rebuild a list versus update only the changed element.
 - Local storage lifetime versus a database.
 - Semantic regions, accessible status updates, and final focus styling.
+- ES modules (`import`/`export`) and splitting code by responsibility.
+- Classes, methods, getters, and restoring class instances from JSON.
+- npm, `package.json`, and a build tool (Vite; Odin teaches Webpack).
+- Projects, editing, and checklists in a todo app (Odin Todo List requirements).
 
 ## Reference and safety
 
-- Read-only prototype: `index.html` on the repository's `main` branch.
+- Read-only reference app on `main` (Stage 1, AI-generated): Vite + ES modules
+  under `src/`. Use it as a behavioral reference, not code to copy.
 - Learning work: `learning` branch; verify before editing.
 - Larger behavioral reference: RPG-SuperAPP, Quest Board section. Inspect the relevant source before making claims or using it as an exercise.
 - Never connect this learning project to production data.
@@ -184,3 +190,4 @@ The CSS above is based on code pasted by the learner during the session. The com
 - Initial HTML panel and native-control behavior built and tested.
 - External CSS linked; practiced selectors and basic styling.
 - 2026-11-24: Practiced the Box Model and applied margin
+- 2026-11-25: Approved an AI-generated Stage 1 reference on `main` (Vite, modules, classes, projects, checklists, backup). No independent skill recorded from it.
