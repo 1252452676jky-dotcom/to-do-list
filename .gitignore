@@ -1,0 +1,12 @@
+# Downloaded by "npm install" — never commit. package.json + package-lock.json rebuild it.
+node_modules/
+
+# Created by "npm run build"
+dist/
+
+# Editor / OS clutter
+.DS_Store
+*.local
+
+# Backups contain your personal data — keep them out of a public repo
+*backup*.json

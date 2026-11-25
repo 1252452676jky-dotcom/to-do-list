@@ -1,33 +1,33 @@
-# LEARNING.md
+# LEARNING.md (main branch: reference app)
 
-## Current milestone
-M1 — Static work task panel → upgraded to a working to-do list (prototype complete, my own version pending).
+`main` holds an AI-generated **reference implementation**. It shows what the
+finished product can do. It is NOT proof of my independent skill.
+My real progress is tracked in `LEARNING.md` on the `learning` branch.
 
-## Milestone progress
-- [x] Reference app inspected (RPG-SuperAPP `app.js`, Quest Board section)
-- [x] Working prototype built (shipping mode): `index.html` — single self-contained file
-- [ ] I rebuild it myself, step by step, without copying
-- [ ] My version committed to Git (`git init` → `git commit`)
+## Reference versions
 
-## Concepts in the prototype (demonstrated, not yet learned by me)
-- HTML: `<form>`, `<label>`, `<input type="checkbox">`, `<ul>`/`<li>`, semantic `<main>`/`<header>`
-- CSS: design tokens with `:root` custom properties, flexbox rows, `:focus-visible` focus rings, badge modifier classes
-- JS: state array of objects → render function → localStorage persistence
-- Architecture pattern: **state → save → render** (every action follows it)
-- Accessibility: labeled inputs, `aria-label` on icon-only buttons, `aria-live` status line, visible keyboard focus
+- v0.1: single-file prototype → split into HTML/CSS/JS (PR #1)
+- v0.2 (Stage 1): Vite + ES modules, classes, projects, task editing,
+  checklists, saved texts, drag-to-reorder, tabs, search, JSON backup
 
-## What I have / have not learned
-- Have (demonstrated in prototype, mine to practice): HTML structure, basic CSS, form events
-- Have not yet learned independently: DOM creation with `createElement`, `addEventListener`, arrays of objects as state, `localStorage`, `JSON.parse/stringify`, event object + `preventDefault()`
+## Concepts this reference demonstrates (not yet learned by me)
 
-## Uncertainties to resolve
-- Why `innerHTML = ''` before re-rendering (vs updating one element)?
-- What does `.filter()` / `.find()` actually return?
-- When does `localStorage` get cleared (vs a database)?
+Mapped to The Odin Project's JavaScript course:
 
-## Relevant files
-- Prototype: `task-panel/index.html` (reference version, ~read only)
-- Reference app: RPG-SuperAPP `app.js` — `viewQuests()`, `completeQuest()`, `deleteQuest()`, `appState.quests`
+- **Organizing code:** ES modules (`import`/`export`), separating logic from DOM (Todo List)
+- **Classes:** constructors, methods, getters, `static fromJSON()` (Library)
+- **Tooling:** npm, `package.json`, Vite dev server and build (Restaurant Page; Odin uses Webpack)
+- **JSON & storage:** `localStorage`, rebuilding class instances from JSON (Todo List)
+- **Async:** `async`/`await` for the clipboard and reading files (preview of the Weather App)
+- **Validation of untrusted data:** `fromJSON` cleaning, backup parsing with `try`/`catch`
 
-## Next step
-Rebuild M1 from blank file: heading + description + labeled input + Add button (no JS). Then add the three example tasks as static HTML. Commit each step.
+## Questions to study when I reach these topics
+
+- Why can't JSON store methods, and how does `fromJSON` solve it?
+- Why must `logic/` never import from `ui/`?
+- What does Vite do that opening `index.html` directly can't?
+- How does `reorderVisible` keep hidden items in place?
+
+## Next reference stage (not started)
+
+Stage 2: Today dashboard (CSS Grid), weather widget (fetch API), settings form.

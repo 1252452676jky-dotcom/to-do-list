@@ -5,82 +5,191 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Work Tasks</title>
 
-  <link rel="stylesheet" href="styles.css">
-  <!-- "defer": download now, but run only after the whole page is parsed,
-       so app.js can safely find the elements below. -->
-  <script src="app.js" defer></script>
+  <!-- The ONE entry point. type="module" lets main.js use import/export,
+       and module scripts are deferred automatically (no "defer" needed).
+       Vite serves this in development and bundles it for production.
+       CSS is imported inside main.js, so there is no <link> here. -->
+  <script type="module" src="/src/main.js"></script>
 </head>
 
-<!-- STRUCTURE ONLY. Styling lives in styles.css; behavior lives in app.js.
-     The task lists below start empty: app.js fills each <ul> with <li> items. -->
+<!-- STRUCTURE ONLY. Styling: src/styles.css. Behavior: src/.
+     Lists start empty; the ui/ modules fill them. -->
 <body>
-  <main class="app">
+  <div class="app">
 
     <header class="app-header">
-      <h1>Work Tasks</h1>
-      <p class="description">Keep track of ongoing tasks and their progress.</p>
-      <!-- role="status": screen readers announce changes to this line politely -->
-      <p class="summary" id="summary" role="status"></p>
+      <div>
+        <h1>Work Tasks</h1>
+        <p class="description">Track tasks and keep reusable texts at hand.</p>
+      </div>
+
+      <!-- One search box for BOTH tabs and ALL projects. -->
+      <div class="search" role="search">
+        <label for="search" class="visually-hidden">Search tasks and saved texts</label>
+        <input type="search" id="search" autocomplete="off"
+               placeholder="Search tasks and texts…">
+      </div>
     </header>
 
-    <section class="card" aria-labelledby="add-heading">
-      <h2 id="add-heading">Add a task</h2>
+    <!-- TABS (ARIA tabs pattern). Only the selected tab is in the Tab-key
+         order; arrow keys move between tabs. -->
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button type="button" class="tab" role="tab" id="tab-tasks"
+              aria-controls="panel-tasks" aria-selected="true">
+        Tasks <span class="count" id="tasks-tab-count">0</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-snippets"
+              aria-controls="panel-snippets" aria-selected="false" tabindex="-1">
+        Saved texts <span class="count" id="snippets-tab-count">0</span>
+      </button>
+    </div>
 
-      <form class="add-form" id="add-form">
-        <div class="field field-wide">
-          <label for="task-title">Task title</label>
-          <input type="text" id="task-title" name="task-title"
-                 maxlength="120" autocomplete="off"
-                 placeholder="What needs to be done?"
-                 aria-describedby="form-error">
+    <!-- Filled while searching. role="status" announces it politely. -->
+    <p class="search-status" id="search-status" role="status"></p>
+
+    <main>
+      <!-- TAB PANEL 1: tasks -->
+      <section class="tab-panel" id="panel-tasks" role="tabpanel" aria-labelledby="tab-tasks">
+        <p class="summary" id="summary" role="status"></p>
+
+        <!-- Project chips. Hidden while searching (search covers all projects). -->
+        <nav class="projects" id="projects" aria-label="Projects">
+          <ul class="project-list" id="project-list"></ul>
+
+          <form class="project-form" id="project-form">
+            <label for="project-name" class="visually-hidden">New project name</label>
+            <input type="text" id="project-name" maxlength="40" autocomplete="off"
+                   placeholder="New project…">
+            <button type="submit" class="btn-small">Add</button>
+          </form>
+        </nav>
+
+        <!-- Shown only when a custom project (not All / Inbox) is selected. -->
+        <div class="project-actions" id="project-actions" hidden>
+          <button type="button" class="btn-small" id="project-rename">Rename project</button>
+          <button type="button" class="btn-small btn-danger" id="project-delete">Delete project</button>
         </div>
 
-        <div class="field">
-          <label for="task-priority">Priority</label>
-          <select id="task-priority" name="task-priority">
-            <option value="high">High</option>
-            <option value="normal" selected>Normal</option>
-            <option value="low">Low</option>
-          </select>
-        </div>
+        <!-- One form for both Add and Edit. -->
+        <section class="card" aria-labelledby="task-form-title">
+          <h2 id="task-form-title">Add a task</h2>
 
-        <div class="field">
-          <label for="task-due">Due date <span class="optional">(optional)</span></label>
-          <input type="date" id="task-due" name="task-due">
-        </div>
+          <form class="add-form" id="task-form">
+            <div class="field field-wide">
+              <label for="task-title">Task title</label>
+              <input type="text" id="task-title" name="task-title"
+                     maxlength="120" autocomplete="off"
+                     placeholder="What needs to be done?"
+                     aria-describedby="task-error">
+            </div>
 
-        <div class="field field-wide">
-          <label for="task-note">Note <span class="optional">(optional)</span></label>
-          <input type="text" id="task-note" name="task-note"
-                 maxlength="300" autocomplete="off">
-        </div>
+            <div class="field">
+              <label for="task-project">Project</label>
+              <select id="task-project" name="task-project"></select>
+            </div>
 
-        <!-- Shown by app.js when the title is empty. role="alert" announces it. -->
-        <p class="form-error field-wide" id="form-error" role="alert" hidden></p>
+            <div class="field">
+              <label for="task-priority">Priority</label>
+              <select id="task-priority" name="task-priority">
+                <option value="high">High</option>
+                <option value="normal" selected>Normal</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
 
-        <button type="submit" class="btn-primary field-wide">Add task</button>
-      </form>
-    </section>
+            <div class="field">
+              <label for="task-due">Due date <span class="optional">(optional)</span></label>
+              <input type="date" id="task-due" name="task-due">
+            </div>
 
-    <section class="task-section" aria-labelledby="active-heading">
-      <h2 id="active-heading">Active <span class="count" id="active-count">0</span></h2>
-      <p class="empty" id="active-empty">Nothing on the board. Add a task above.</p>
-      <ul class="task-list" id="active-list"></ul>
-    </section>
+            <div class="field field-wide">
+              <label for="task-note">Note <span class="optional">(optional)</span></label>
+              <input type="text" id="task-note" name="task-note"
+                     maxlength="300" autocomplete="off">
+            </div>
 
-    <!-- <details> is a native show/hide widget: keyboard-accessible with no JS. -->
-    <details class="task-section fold">
-      <summary>Low priority <span class="count" id="low-count">0</span></summary>
-      <p class="empty" id="low-empty">No low-priority tasks.</p>
-      <ul class="task-list" id="low-list"></ul>
-    </details>
+            <div class="field field-wide">
+              <label for="task-checklist">Checklist <span class="optional">(optional, one item per line)</span></label>
+              <textarea id="task-checklist" name="task-checklist" rows="3" maxlength="2000"></textarea>
+            </div>
 
-    <details class="task-section fold">
-      <summary>Completed <span class="count" id="done-count">0</span></summary>
-      <p class="empty" id="done-empty">Nothing completed yet.</p>
-      <ul class="task-list" id="done-list"></ul>
-    </details>
+            <p class="form-error field-wide" id="task-error" role="alert" hidden></p>
 
-  </main>
+            <div class="form-actions field-wide">
+              <button type="button" class="btn-secondary" id="task-cancel" hidden>Cancel</button>
+              <button type="submit" class="btn-primary" id="task-submit">Add task</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="task-section" aria-labelledby="active-heading">
+          <h2 id="active-heading">Active <span class="count" id="active-count">0</span></h2>
+          <p class="empty" id="active-empty">Nothing on the board. Add a task above.</p>
+          <ul class="task-list" id="active-list"></ul>
+        </section>
+
+        <details class="task-section fold" id="low-fold">
+          <summary>Low priority <span class="count" id="low-count">0</span></summary>
+          <p class="empty" id="low-empty">No low-priority tasks.</p>
+          <ul class="task-list" id="low-list"></ul>
+        </details>
+
+        <details class="task-section fold" id="done-fold">
+          <summary>Completed <span class="count" id="done-count">0</span></summary>
+          <p class="empty" id="done-empty">Nothing completed yet.</p>
+          <ul class="task-list" id="done-list"></ul>
+        </details>
+      </section>
+
+      <!-- TAB PANEL 2: saved texts -->
+      <section class="tab-panel" id="panel-snippets" role="tabpanel"
+               aria-labelledby="tab-snippets" hidden>
+        <p class="hint">Copy reusable text with one click. Pin the ones you use most.</p>
+
+        <details class="fold" id="snippet-fold">
+          <summary id="snippet-form-title">Add a text</summary>
+
+          <form class="card add-form" id="snippet-form">
+            <div class="field field-wide">
+              <label for="snippet-label">Label <span class="optional">(optional)</span></label>
+              <input type="text" id="snippet-label" name="snippet-label"
+                     maxlength="60" autocomplete="off"
+                     placeholder="e.g. Email sign-off">
+            </div>
+
+            <div class="field field-wide">
+              <label for="snippet-text">Text</label>
+              <textarea id="snippet-text" name="snippet-text" rows="4"
+                        maxlength="5000" aria-describedby="snippet-error"></textarea>
+            </div>
+
+            <p class="form-error field-wide" id="snippet-error" role="alert" hidden></p>
+
+            <div class="form-actions field-wide">
+              <button type="button" class="btn-secondary" id="snippet-cancel" hidden>Cancel</button>
+              <button type="submit" class="btn-primary" id="snippet-submit">Save text</button>
+            </div>
+          </form>
+        </details>
+
+        <p class="empty" id="snippets-empty">No saved texts yet. Add one above.</p>
+        <ul class="task-list" id="snippets-list"></ul>
+
+        <p class="visually-hidden" id="copy-status" role="status"></p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p class="hint">Your data is saved only in this browser. Export a backup now and then.</p>
+      <div class="backup-actions">
+        <button type="button" class="btn-small" id="export-btn">Export backup</button>
+        <button type="button" class="btn-small" id="import-btn">Import backup</button>
+        <!-- Hidden file picker; the Import button opens it. -->
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+      </div>
+      <p class="backup-status" id="backup-status" role="status"></p>
+    </footer>
+
+  </div>
 </body>
 </html>
