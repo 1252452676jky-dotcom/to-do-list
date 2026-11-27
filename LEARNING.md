@@ -1,193 +1,414 @@
-# Learning progress
+# Learning Progress
 
 ## Goal and approach
 
-Independently build a polished, accessible work-task tracker, using the working prototype as a behavioral and visual reference. A text-snippet library may come later.
+Independently build a polished, accessible, maintainable work-task tracker, using the AI-generated reference application on `main` as the behavioral and architectural target.
 
-Current approach: build useful parts of the real product while learning the relevant concepts. Use Odin Foundations as a supplementary roadmap:
-- Concepts that will be applied to the real project are practiced and implemented.
-- Concepts that are not relevant to the project are explained with examples, without requiring unrelated exercises.
-- Distinguish concepts explained from concepts independently practiced and applied.
+Use The Odin Project Foundations and Full Stack JavaScript curricula as learning roadmaps.
 
-Teaching and permission rules: see `AGENTS.md`.
-Reference notes: see `CHEATSHEET.md`.
-Long-term stage plan: see `ROADMAP.md`.
+- Practice and implement concepts that naturally apply to the Work Task Tracker.
+- Explain important concepts that do not naturally apply, using concise examples.
+- Separate Odin projects are optional when they provide meaningful additional learning.
+- Do not skip important curriculum knowledge simply because it is not immediately applicable.
+- Prioritize understanding, independent implementation, debugging, and verification over feature count.
+- Do not treat AI-generated reference implementations as evidence of independent programming ability.
+
+Teaching and permission rules: `AGENTS.md`.
+
+Concept reference: `CHEATSHEET.md`.
+
+Long-term roadmap: `ROADMAP.md`.
+
+## Learning status definitions
+
+- **Applied:** Practiced and used in the actual learning application.
+- **Experimented:** Tested through a temporary change or focused exercise.
+- **Explained:** Covered through explanations or examples, without independent implementation.
+- **Deferred:** Not yet covered or scheduled for later study.
+
+These statuses describe learning evidence, not complete mastery.
 
 ## Current milestone
 
-**M1: static task panel**, followed later by JavaScript behavior and browser persistence.
+**Stage 0 — Foundations**
 
-- [x] Wrote an HTML document with headings and description.
-- [x] Added a labeled task-title input and Add button.
-- [x] Added three example tasks with native checkboxes and labels.
-- [x] Confirmed task-label clicks toggle checkboxes.
-- [x] Confirmed keyboard focus was visible with browser defaults.
-- [x] Observed that checkbox changes don't survive refresh.
-- [x] Linked an external stylesheet and added initial practice styling.
-- [x] Applied Box Model properties to the description panel.
-- [x] Applied Flexbox to arrange task rows and their contents.
-- [x] Removed list markers and default left indentation.
-- [x] Added vertical spacing between task rows.
-- [ ] Develop the polished overall layout and intentional focus treatment.
-- [ ] Review the finished static milestone and commit it.
-- [ ] Later: add task actions, rendering, persistence, and status feedback.
+### M1: Static HTML/CSS task panel
 
-Existing browser focus indicators are a starting point, not a substitute for testing the final design.
+Learning objectives completed. Final documentation and Git checkpoint pending.
+
+- [x] Create a valid HTML document with appropriate metadata.
+- [x] Add headings and introductory text.
+- [x] Add a labeled task-title input and submit button.
+- [x] Add three example tasks with native checkboxes and associated labels.
+- [x] Confirm label clicks activate associated controls.
+- [x] Link an external stylesheet.
+- [x] Practice basic CSS selectors and declarations.
+- [x] Apply Box Model properties.
+- [x] Create a centered application container using `max-width` and automatic margins.
+- [x] Apply `box-sizing: border-box`.
+- [x] Use nested Flexbox containers for task rows and form controls.
+- [x] Apply flexible input sizing using `flex-grow`, `flex-shrink`, and `min-width`.
+- [x] Style inputs and buttons.
+- [x] Apply hover, active, and visible-focus states.
+- [x] Test keyboard navigation.
+- [x] Practice specificity and inheritance.
+- [x] Practice temporary CSS experiments and commenting out declarations.
+- [x] Inspect elements, CSS declarations, computed values, and the Box Model using Chrome DevTools.
+- [x] Review the latest complete HTML and CSS supplied by the learner.
+- [x] Briefly review relevant Odin concepts not applied in the application.
+- [ ] Confirm the final stylesheet and remove temporary experiment rules.
+- [ ] Review and save updated learning documentation.
+- [ ] Commit and push the milestone to `learning`.
+
+### M2: JavaScript fundamentals and task behavior
+
+Not started.
+
+- [ ] Introduce JavaScript and the browser console.
+- [ ] Connect an external JavaScript file.
+- [ ] Learn variables, constants, and data types.
+- [ ] Learn operators and expressions.
+- [ ] Learn comparisons, logical operators, and conditionals.
+- [ ] Learn functions and scope.
+- [ ] Learn strings, arrays, objects, and loops.
+- [ ] Learn DOM selection and manipulation.
+- [ ] Learn browser events and event listeners.
+- [ ] Handle form submission.
+- [ ] Create tasks dynamically.
+- [ ] Represent tasks using JavaScript data.
+- [ ] Implement task completion and deletion.
+- [ ] Render the interface from application state.
+- [ ] Practice debugging and input validation.
+
+The precise order and scope may be adjusted to follow the curriculum and the learner's demonstrated understanding.
+
+### M3: Browser persistence
+
+Not started.
+
+- [ ] Learn JSON serialization and parsing.
+- [ ] Learn `localStorage`.
+- [ ] Save and restore task state.
+- [ ] Understand the state → save → render pattern.
+- [ ] Handle missing or invalid stored data.
+- [ ] Test persistence after refresh and browser restart.
 
 ## Current project state
 
-The learner's latest reported local CSS on the `learning` branch:
+### Learning application
 
-```css
-p.description {
-    color: #64748b;
-    margin: 24px;
-    padding: 16px;
-    border-radius: 8px;
-    border: 1px solid #000000;
-    background-color: white;
-}
+Branch: `learning`
 
-body {
-    background-color: #f4f6f9;
-    color: #1e293b;
-}
+Application files:
 
-#task-title, button {
-    font-family: inherit;
-}
+- `index.html`
+- `styles.css`
 
-ul {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    list-style: none;
-    padding-left: 0;
-}
+Documentation:
 
-ul > li {
-    background-color: white;
-    padding: 12px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-```
+- `AGENTS.md`
+- `CHEATSHEET.md`
+- `LEARNING.md`
+- `ROADMAP.md`
 
-The learner reported that:
-- Removing the `ul` left padding moved the task rows to the left.
-- Applying Flexbox to `ul` with `flex-direction: column` and `gap: 8px` spread the rows vertically and aligned their spacing.
-- Applying a white background, padding, and rounded corners to each `li` made the rows more spacious. The visual contrast was subtle because the page background is already light gray.
+The current application contains:
 
-The description panel still has a black border (`#000000`). A softer border was suggested as an optional design improvement, not an agreed change.
+- A semantic `<main class="app">` container.
+- A heading and description.
+- A task-entry form with an associated label.
+- A `.form-controls` container grouping the input and submit button.
+- Three example tasks represented by native checkboxes and labels.
+- A centered application layout with a maximum width of 700px.
+- Global border-box sizing.
+- Nested Flexbox layouts for the form and task list.
+- A flexible task input and a non-shrinking Add Task button.
+- Styled button hover and active states.
+- Visible keyboard focus indicators.
+- CSS organized into base, layout, form, interaction, task-list, and accessibility sections.
 
-The CSS above is based on code pasted by the learner during the session. The complete local HTML file was not re-inspected at this checkpoint.
+The latest proposed stylesheet also removes the browser's default body margin and uses `font: inherit` for consistent form typography.
 
-## Demonstrated and practiced
+The application is still static. Native HTML controls work, but custom task creation, deletion, rendering, and persistence have not yet been implemented.
 
-### HTML
+### Latest reported Git status
 
-- Document structure, doctype, language, metadata, title, body, and nesting.
-- Headings, paragraphs, unordered lists, list items, forms, text inputs, buttons, checkbox inputs, and associated labels.
-- Separate practice with anchors, images, and relative paths. Full exercise feedback was not available during handoff.
+    ## learning...origin/learning
+     M styles.css
 
-### CSS: previously practiced
+Only `styles.css` was reported as modified at the final checkpoint before updating the Markdown files.
 
-- Linked an external stylesheet and fixed a filename mismatch.
-- Wrote declarations with named colors, RGB colors, fonts, and padding.
-- Practiced universal, type, class, ID, grouped, chained, and descendant selectors.
-- Confirmed a class selector applied italic styling.
-- Practiced chaining a type and class; attempted chaining two classes.
-- Tested `font-family` using a temporary monospace value.
+The latest local files have not been independently inspected through filesystem access. Their state is based on the learner's pasted code, reported browser experiments, and Git output.
 
-### CSS: latest checkpoint
+## Demonstrated skills
 
-**Box Model — practiced and applied**
-- Used `margin` to create space outside the description panel.
-- Used `padding` to create space inside the panel.
-- Used `border` to create an outline.
-- Used `border-radius` to round corners.
-- Distinguished `border` from `border-radius`.
-- Observed the difference between internal and external spacing.
-- Used `padding-left: 0` to remove the list's default left indentation.
+### HTML — applied
 
-**Selectors — practiced and reviewed**
-- Used `ul > li` to target direct list children.
-- Learned the distinction between a descendant selector (`ul li`) and a child selector (`ul > li`).
-- Correctly identified that `div p` selects both a direct paragraph child and a paragraph nested inside another element.
-- Still benefit from further practice with selector combinations and specificity.
+- Document boilerplate, doctype, language, metadata, title, body, and nesting.
+- Headings, paragraphs, unordered lists, and list items.
+- Semantic `<main>` container.
+- Generic `<div>` containers.
+- Forms, text inputs, submit buttons, and checkboxes.
+- Associated labels using matching `for` and `id` attributes.
+- External stylesheet linking.
+- Class and ID attributes.
+- Readable indentation and document organization.
 
-**Flexbox — practiced and applied**
-- Used `display: flex` on each `li` to arrange its checkbox and label horizontally.
-- Used `align-items: center` to align the contents vertically.
-- Used `gap: 12px` for spacing between the checkbox and label.
-- Used `display: flex` on the parent `ul`.
-- Used `flex-direction: column` to keep task rows vertically stacked.
-- Used `gap: 8px` on `ul` to create space between task rows.
-- Understood that Flexbox controls the direct children of its container.
-- Applied Flexbox at two levels: `ul` controls task-row arrangement; each `li` controls its own contents.
+### HTML — experimented or explained
 
-**Explained and checked through examples, but not independently applied**
-- `justify-content`, including `space-between`.
-- `flex-wrap`, including the difference between `nowrap` and `wrap`.
-- `flex-direction: row` as the default direction.
-- The main axis and cross axis.
+- Anchors and image elements.
+- Relative file paths.
+- Image formats and alternative text.
+- Ordered lists.
+- Text emphasis using `<strong>` and `<em>`.
+- Generic inline containers using `<span>`.
+- Semantic regions including `<header>`, `<section>`, `<nav>`, and `<footer>`.
 
-### Workflow
+Earlier link and image exercises were practiced, but complete exercise feedback is not available in the current record.
 
-- Uses Windows, Chrome, VS Code, and Git.
-- Familiar with committing, pushing, and pulling; wants more confidence with terminal navigation and choosing commands.
-- Confirmed the work PC's local branch was `learning` and its working tree was clean before this session's CSS changes.
-- Confirmed the local branch was tracking `origin/learning` at the beginning of this checkpoint.
-- Works on a home PC and work laptop using different GitHub accounts.
+### CSS — selectors and styling
 
-## To review or clarify
+Applied:
 
-- Difference between grouping with a comma, chaining without a space, and descendant/child combinators.
-- Difference between selecting a checkbox by ID and styling its associated label; when properties inherit.
-- Cascade, specificity, browser defaults, and Chrome DevTools inspection.
-- SVG/JPG/PNG exercise feedback: original question was not available.
-- Whether Odin's Recipes project or earlier optional exercises were completed.
-- Full Intro to CSS properties, internal/inline CSS, and Odin's exercises were not all independently demonstrated. See `CHEATSHEET.md` for reference only.
+- Universal, type, class, ID, grouped, chained, descendant, and child selectors.
+- Named and hexadecimal colors.
+- Background colors.
+- Font families and line height.
+- Borders and rounded corners.
+- CSS comments.
+- Organized stylesheet sections.
 
-## Later learning, not yet demonstrated independently
+Explained:
 
-- CSS width, max-width, centering with automatic margins, and responsive layout.
-- `:focus-visible` and intentional keyboard focus styling.
-- JavaScript state, objects and arrays, DOM creation and events.
-- `preventDefault()`, `.find()`, `.filter()`, and rendering the UI from state.
-- `localStorage`, `JSON.parse()` and `JSON.stringify()`.
-- The prototype's state → save → render pattern and its limitations.
-- Why clear and rebuild a list versus update only the changed element.
-- Local storage lifetime versus a database.
-- Semantic regions, accessible status updates, and final focus styling.
-- ES modules (`import`/`export`) and splitting code by responsibility.
-- Classes, methods, getters, and restoring class instances from JSON.
-- npm, `package.json`, and a build tool (Vite; Odin teaches Webpack).
-- Projects, editing, and checklists in a todo app (Odin Todo List requirements).
+- Attribute selectors such as `label[for="task-title"]`.
+- Internal and inline CSS.
+- The difference between CSS classes and IDs.
 
-## Reference and safety
+Further practice with more complex selector combinations will be useful as the project grows.
 
-- Read-only reference app on `main` (Stage 1, AI-generated): Vite + ES modules
-  under `src/`. Use it as a behavioral reference, not code to copy.
-- Learning work: `learning` branch; verify before editing.
-- Larger behavioral reference: RPG-SuperAPP, Quest Board section. Inspect the relevant source before making claims or using it as an exercise.
-- Never connect this learning project to production data.
-- The repository is public: use synthetic task examples and no secrets.
+### CSS — Box Model and responsive sizing
+
+Applied:
+
+- Margin, padding, border, and border-radius.
+- Directional spacing properties.
+- Margin and padding shorthand.
+- `max-width` and `margin: 0 auto`.
+- `box-sizing: border-box`.
+- `min-width: 0` for flexible form controls.
+- Removal of default list indentation and markers.
+
+Demonstrated understanding:
+
+- Observed that the dashboard shrinks while remaining horizontally centered when the browser becomes narrower.
+- Identified `max-width` as an upper size limit rather than a fixed width.
+- Distinguished padding inside an element from margin outside it.
+- Correctly calculated an element's total width under both `content-box` and `border-box`.
+- For a 700px width constraint, 100px padding on each side, and 2px borders, correctly calculated 904px with content-box and 700px with border-box.
+- Correctly explained why the application's content width is 652px when its outer width is 700px and horizontal padding is 24px on each side.
+
+### CSS — Flexbox
+
+Applied:
+
+- `display: flex`
+- `flex-direction: row`
+- `flex-direction: column`
+- `align-items: center`
+- `gap`
+- `flex-grow: 1`
+- `flex-shrink: 0`
+- Nested Flexbox containers.
+
+Demonstrated understanding:
+
+- Flexbox arranges a container's direct children.
+- The task list arranges rows vertically, while each task row arranges its checkbox and label horizontally.
+- The form arranges its label and controls vertically.
+- The form-controls container arranges its input and button horizontally.
+- Items with equal flex-grow factors share positive free space equally, although final item widths may differ.
+- The task input can shrink while the Add Task button preserves its size.
+- Preserving button size helps maintain readability and usability.
+
+Explained but not independently applied:
+
+- `flex-basis`
+- Three-value `flex` shorthand
+- Main and cross axes
+- `justify-content`
+- `flex-wrap`
+- Additional alignment values.
+
+### CSS — specificity, cascade, and inheritance
+
+Experimented and demonstrated:
+
+- A class-plus-type selector overrides a type selector regardless of source order when other cascade factors are equal.
+- An ID selector has higher specificity than class and type selectors.
+- When competing declarations have equal specificity and other cascade factors are equal, the later declaration wins.
+- Used DevTools to identify a crossed-out declaration and disable a winning declaration.
+- Observed the resulting change in computed background color.
+- Tested font inheritance by temporarily applying a monospace font to the body and enabling or disabling `font-family: inherit`.
+
+Explained:
+
+- Specificity comparison using ID, class/attribute/pseudo-class, and type/pseudo-element categories.
+- Naturally inherited and non-inherited properties.
+- The `inherit` keyword.
+- Browser default styles.
+- `!important` affects cascade precedence rather than increasing specificity.
+- `font` shorthand.
+
+### CSS — interactive states and accessibility
+
+Applied and tested:
+
+- `:hover`
+- `:active`
+- `:focus-visible`
+- `outline`
+- `outline-offset`
+- `cursor: pointer`
+
+Demonstrated understanding:
+
+- Hover styling applies only when the relevant state is active.
+- An outline does not occupy layout space like a border.
+- Visible focus indicators support keyboard navigation.
+- A standalone `:focus-visible` rule can apply to multiple kinds of focusable elements, rather than only buttons.
+
+Keyboard navigation using Tab and Shift+Tab was practiced.
+
+This does not constitute a full accessibility audit. Screen-reader testing and advanced accessibility techniques remain for later milestones.
+
+### CSS — additional Odin concepts explained
+
+- Normal document flow.
+- Block, inline, and inline-block display behavior.
+- The distinction between `div` and `span`.
+- Additional Flexbox alignment values.
+- The purpose and risks of `!important`.
+
+These concepts are included in the cheat sheet even though they have not all been independently implemented.
+
+## Debugging skills
+
+### Chrome DevTools — practiced
+
+- Open DevTools using Inspect.
+- Select an element in the Elements panel.
+- Locate matching CSS rules in Styles.
+- Temporarily edit CSS property values.
+- Observe that ordinary live CSS changes disappear after refreshing.
+- Identify overridden declarations through crossed-out styles.
+- Temporarily disable declarations using checkboxes.
+- Inspect final property values in Computed.
+- Understand the dimensions displayed in the Box Model diagram.
+
+Demonstrated understanding:
+
+- Ordinary DevTools edits affect the browser's live page, not the original saved stylesheet.
+- Specificity conflicts can be investigated without modifying every selector.
+- Computed values provide evidence of the final applied styles.
+- Padding is included within the specified width under border-box sizing.
+
+### General debugging techniques
+
+- Confirm files are saved and paths are correct.
+- Refresh the browser after source changes.
+- Temporarily exaggerate property values to make subtle differences visible.
+- Comment out declarations to isolate their effects.
+- Change one variable at a time.
+- Resize the browser to investigate layout behavior.
+- Verify keyboard interaction instead of assuming accessibility.
+
+## Development workflow
+
+- Uses VS Code, Chrome, Git, and GitHub.
+- Works across home and work computers.
+- Local files and remote repository files may differ.
+- Check the current branch and working tree before making changes.
+- Review staged changes before committing.
+- Keep AI-generated reference code separate from independently written learning code.
+- Do not commit or push without reviewing the intended changes.
+
+## Topics to reinforce
+
+- More complex CSS selector combinations.
+- Complete CSS cascade behavior beyond basic specificity.
+- Advanced responsive design and narrow-screen edge cases.
+- DevTools proficiency through repeated practical use.
+- Earlier image-format and path exercises where feedback is incomplete.
+- Independent recall of syntax without relying on provided examples.
+
+## Deferred topics
+
+These are not necessarily unrelated to the application. Many will be applied during later milestones.
+
+- CSS Grid.
+- Media queries.
+- CSS custom properties.
+- Relative units such as `rem` and `em`.
+- Pseudo-elements.
+- Transitions and animations.
+- More advanced semantic HTML and accessibility.
+- JavaScript fundamentals.
+- DOM manipulation and events.
+- Application state and rendering.
+- JSON and browser persistence.
+- ES modules and separation of concerns.
+- Classes, methods, getters, and object reconstruction.
+- npm and build tools.
+- Asynchronous JavaScript and APIs.
+- Automated testing.
+- React.
+- Databases, servers, and authentication.
+
+## Reference application
+
+`main` contains the AI-generated Stage 1 reference application, v0.2.
+
+Its features and architecture include:
+
+- Vanilla JavaScript with Vite.
+- ES modules.
+- Separate model, logic, and UI files.
+- Tasks, priorities, due dates, notes, and checklists.
+- Projects and Inbox.
+- Task editing.
+- Saved-text library.
+- Global search with Unicode normalization.
+- Pointer and keyboard-based reordering.
+- JSON backup and restore.
+- Browser persistence.
+
+The reference demonstrates the intended destination of Stage 1. It does not establish that the learner understands these implementations yet.
+
+Build toward it incrementally. Do not merge the reference into `learning` or copy large implementations as a substitute for learning.
+
+## Safety and privacy
+
+- The repository is public.
+- Use synthetic task examples only.
+- Never commit actual workplace records, credentials, secrets, or exported backups.
+- Never connect the learning project to production data.
+- Treat `main` as read-only unless changes are explicitly approved.
+- Check repository and local state before making changes.
 
 ## Next action
 
-1. Review and approve the documentation updates for this checkpoint.
-2. Stage the intended application and documentation changes.
-3. Inspect the staged diff before committing.
-4. Commit and push to `learning` after reviewing the staged files.
-5. Continue the static panel layout: introduce `width`, `max-width`, and `margin: auto` to create a centered dashboard.
-6. Improve spacing and hierarchy, then add and test intentional keyboard focus styling.
+1. Confirm that temporary CSS experiment rules have been removed.
+2. Save the updated `LEARNING.md`, `CHEATSHEET.md`, and `ROADMAP.md`.
+3. Check Git status.
+4. Review and stage the intended files.
+5. Inspect the staged diff.
+6. Commit and push the M1 checkpoint to `learning`.
+7. Begin M2 with JavaScript introduction, variables, constants, data types, and the browser console.
 
 ## Checkpoint log
 
-- Initial HTML panel and native-control behavior built and tested.
-- External CSS linked; practiced selectors and basic styling.
-- 2026-11-24: Practiced the Box Model and applied margin
-- 2026-11-25: Approved an AI-generated Stage 1 reference on `main` (Vite, modules, classes, projects, checklists, backup). No independent skill recorded from it.
+- Initial checkpoint: Created a static HTML task panel and tested native controls.
+- Early CSS checkpoint: Linked an external stylesheet and practiced selectors and basic styling.
+- 2026-11-24: Practiced the Box Model and nested Flexbox task-list layouts.
+- 2026-11-25: Approved the AI-generated Stage 1 reference application on `main`. No independent skill recorded from the reference implementation.
+- 2026-11-26 to 2026-11-27: Completed centered layout, box-sizing experiments, flexible form controls, interactive CSS states, specificity, inheritance, and CSS organization.
+- 2026-11-27: Completed introductory Chrome DevTools exercises and reviewed unapplied Odin concepts. M1 learning objectives completed; documentation and Git checkpoint pending.

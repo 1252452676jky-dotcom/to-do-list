@@ -1,13 +1,18 @@
+/* 1. Base styles */
+
 * {
   box-sizing: border-box;
 }
 
 body {
-    background-color: #f4f6f9;
-    color: #1e293b;
-    font-family: system-ui, sans-serif;
-    line-height: 1.5;
+  margin: 0;
+  background-color: #f4f6f9;
+  color: #1e293b;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
 }
+
+/* 2. Application layout */
 
 .app {
   max-width: 700px;
@@ -24,26 +29,11 @@ p.description {
   background-color: white;
 }
 
+/* 3. Form controls */
+
 #task-title,
 button {
-  font-family: inherit;
-}
-
-ul {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  list-style: none;
-  padding-left: 0;
-}
-
-ul > li {
-  background-color: white;
-  padding: 12px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  font: inherit;
 }
 
 form {
@@ -76,6 +66,8 @@ form {
   cursor: pointer;
 }
 
+/* 4. Button states */
+
 .form-controls button:hover {
   background-color: #24439f;
 }
@@ -84,7 +76,32 @@ form {
   background-color: #1a327a;
 }
 
+/* 5. Task list */
+
+ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  padding-left: 0;
+}
+
+ul > li {
+  background-color: white;
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 6. Accessibility */
+
 :focus-visible {
   outline: 2px solid #2f55d4;
   outline-offset: 3px;
+}
+
+button {
+  background-color: red;
 }
